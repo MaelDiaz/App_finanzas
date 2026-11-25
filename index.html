@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Panel personal de finanzas y organización. Funciona sin conexión.">
+  <title>Mi Panel Personal</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div><p class="eyebrow">PANEL PERSONAL</p><h1>Mi situación</h1></div>
+  <button class="icon-button" id="settingsBtn" aria-label="Configuración">⚙</button>
+</header>
+
+<main class="dashboard">
+  <section class="card hero-card">
+    <div class="section-heading"><div><p class="eyebrow">PANORAMA FINANCIERO</p><h2>Capital del mes</h2></div><span id="monthLabel" class="subtle"></span></div>
+    <div class="gauge-wrap">
+      <svg id="gauge" viewBox="0 0 320 190" role="img" aria-label="Indicador de capital disponible">
+        <path id="gaugeTrack" d="M 35 160 A 125 125 0 0 1 285 160" fill="none" stroke="#293548" stroke-width="22" stroke-linecap="round"/>
+        <path id="gaugeSpent" d="M 35 160 A 125 125 0 0 1 285 160" fill="none" stroke="#ef5965" stroke-width="22" stroke-linecap="butt" pathLength="100" stroke-dasharray="0 100"/>
+        <path id="gaugeAvailable" d="M 35 160 A 125 125 0 0 1 285 160" fill="none" stroke="#36c98b" stroke-width="22" stroke-linecap="butt" pathLength="100" stroke-dasharray="100 100"/>
+        <line id="gaugeNeedle" x1="160" y1="160" x2="160" y2="48" stroke="#f7f9fc" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="160" cy="160" r="9" fill="#f7f9fc"/>
+      </svg>
+      <div class="gauge-value"><strong id="availableValue">$0</strong><span>disponible</span></div>
+    </div>
+    <div class="metric-grid">
+      <div><span>Capital total</span><strong id="capitalTotal">$0</strong></div>
+      <div><span>Gastos del mes</span><strong id="monthExpenses" class="negative">$0</strong></div>
+      <div><span>Disponible</span><strong id="availableSmall" class="positive">$0</strong></div>
+    </div>
+    <div id="negativeNotice" class="notice hidden">Atención: tus gastos superan el capital disponible.</div>
+  </section>
+
+  <section class="card">
+    <div class="section-heading"><div><p class="eyebrow">ESTA SEMANA</p><h2>Ingresos y egresos</h2></div><span class="subtle">Lunes a domingo</span></div>
+    <div id="weekChart" class="week-chart" aria-label="Gráfico semanal"></div>
+    <div class="day-summary">
+      <div><span id="selectedDateLabel">Día seleccionado</span><strong id="dayBalance">$0</strong></div>
+      <div><span>Ingresos</span><strong id="dayIncome" class="positive">$0</strong></div>
+      <div><span>Egresos</span><strong id="dayExpense" class="negative">$0</strong></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-heading"><div><p class="eyebrow">CONTROL DIARIO</p><h2>Presupuesto por categoría</h2></div><button class="text-button" id="manageCategoriesBtn">Administrar</button></div>
+    <p class="subtle small" id="categoryDateLabel">Gastos del día seleccionado</p>
+    <div id="categoryBars" class="category-bars"></div>
+  </section>
+
+  <section class="card">
+    <div class="section-heading"><div><p class="eyebrow">PRÓXIMOS 30 DÍAS</p><h2>Pagos y compromisos</h2></div><button class="text-button" id="manageDebtsBtn">Ver todos</button></div>
+    <div id="nextPayment" class="next-payment"></div>
+    <div class="timeline-scroll"><div id="timeline" class="timeline"></div></div>
+    <div id="upcomingList" class="upcoming-list"></div>
+  </section>
+
+  <section class="card">
+    <div class="section-heading"><div><p class="eyebrow">MOVIMIENTOS</p><h2>Actividad reciente</h2></div><button class="text-button" id="allTransactionsBtn">Ver historial</button></div>
+    <div id="recentTransactions" class="transaction-list"></div>
+  </section>
+
+  <section class="quick-actions">
+    <button class="primary-button" id="addMovementBtn">＋ Registrar movimiento</button>
+    <button class="secondary-button" id="addDebtBtn">＋ Agregar pago</button>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <button class="active" data-scroll="top">⌂<span>Inicio</span></button>
+  <button id="navMovement">＋<span>Movimiento</span></button>
+  <button id="navBackup">⇧<span>Respaldo</span></button>
+</nav>
+
+<dialog id="movementDialog" class="dialog">
+  <form id="movementForm" method="dialog">
+    <div class="dialog-heading"><div><p class="eyebrow">REGISTRO FINANCIERO</p><h2 id="movementTitle">Nuevo movimiento</h2></div><button type="button" class="close-button" data-close>×</button></div>
+    <input type="hidden" id="movementId">
+    <label>Tipo de movimiento<select id="movementType"><option value="expense">Gasto</option><option value="income">Ingreso</option></select></label>
+    <label>Cantidad (MXN)<input id="movementAmount" type="number" min="0.01" step="0.01" required placeholder="0.00"></label>
+    <label>Descripción<input id="movementDescription" maxlength="100" required placeholder="Ej. gasolina, pago, venta..."></label>
+    <label id="categoryField">Categoría<select id="movementCategory"></select></label>
+    <label>Fecha<input id="movementDate" type="date" required></label>
+    <div class="form-actions"><button type="button" class="secondary-button" data-close>Cancelar</button><button class="primary-button" type="submit">Guardar</button></div>
+  </form>
+</dialog>
+
+<dialog id="categoriesDialog" class="dialog">
+  <div class="dialog-heading"><div><p class="eyebrow">CONFIGURACIÓN</p><h2>Categorías y presupuestos</h2></div><button class="close-button" data-close>×</button></div>
+  <form id="categoryForm" class="inline-form">
+    <input type="hidden" id="categoryId">
+    <label>Nombre<input id="categoryName" required maxlength="40" placeholder="Ej. Alimentación"></label>
+    <label>Presupuesto mensual<input id="categoryBudget" type="number" min="0" step="0.01" required placeholder="0.00"></label>
+    <button class="primary-button" type="submit">Guardar categoría</button>
+  </form>
+  <div id="categoriesList" class="manage-list"></div>
+</dialog>
+
+<dialog id="debtsDialog" class="dialog">
+  <div class="dialog-heading"><div><p class="eyebrow">OBLIGACIONES</p><h2>Pagos programados</h2></div><button class="close-button" data-close>×</button></div>
+  <form id="debtForm">
+    <input type="hidden" id="debtId">
+    <label>Concepto<input id="debtTitle" required maxlength="80" placeholder="Ej. Pago de deuda"></label>
+    <label>Acreedor o beneficiario<input id="debtCreditor" maxlength="80" placeholder="Ej. Banco"></label>
+    <label>Cantidad por pago (MXN)<input id="debtAmount" type="number" min="0.01" step="0.01" required></label>
+    <label>Primer vencimiento<input id="debtFirstDate" type="date" required></label>
+    <label>Frecuencia<select id="debtFrequency"><option value="monthly">Mensual</option><option value="weekly">Semanal</option><option value="biweekly">Quincenal</option><option value="once">Una sola vez</option></select></label>
+    <label>Número de pagos<input id="debtCount" type="number" min="1" max="240" value="1" required></label>
+    <label>Color identificador<input id="debtColor" type="color" value="#8b7cf6"></label>
+    <p class="hint">Al guardar se generan vencimientos individuales. Los pagos ya generados conservan su historial.</p>
+    <div class="form-actions"><button type="button" class="secondary-button" data-close>Cancelar</button><button class="primary-button" type="submit">Guardar pagos</button></div>
+  </form>
+  <div id="allPayments" class="manage-list"></div>
+</dialog>
+
+<dialog id="settingsDialog" class="dialog">
+  <div class="dialog-heading"><div><p class="eyebrow">AJUSTES Y RESPALDO</p><h2>Configuración</h2></div><button class="close-button" data-close>×</button></div>
+  <form id="settingsForm">
+    <label>Capital inicial del mes (MXN)<input id="openingCapital" type="number" step="0.01" min="0" required></label>
+    <p class="hint">Se guarda por mes. Cambiarlo no modifica los movimientos históricos.</p>
+    <button class="primary-button" type="submit">Guardar capital inicial</button>
+  </form>
+  <div class="backup-actions">
+    <button class="secondary-button" id="exportBtn">Exportar respaldo JSON</button>
+    <label class="file-button">Importar respaldo JSON<input id="importFile" type="file" accept="application/json,.json"></label>
+  </div>
+  <p class="hint">Los datos se guardan en este dispositivo y navegador. Exporta respaldos periódicamente; borrar los datos del navegador puede eliminarlos.</p>
+</dialog>
+
+<dialog id="historyDialog" class="dialog">
+  <div class="dialog-heading"><div><p class="eyebrow">REGISTROS</p><h2>Historial de movimientos</h2></div><button class="close-button" data-close>×</button></div>
+  <div id="historyList" class="manage-list"></div>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>
