@@ -12,13 +12,14 @@
 </head>
 <body>
 <header class="topbar">
-  <div><p class="eyebrow">PANEL PERSONALizado</p><h1>Mi situación</h1></div>
+  <div><p class="eyebrow">PANEL PERSONAL</p><h1>Mi situación</h1></div>
   <button class="icon-button" id="settingsBtn" aria-label="Configuración">⚙</button>
 </header>
 
 <main class="dashboard">
   <section class="card hero-card">
     <div class="section-heading"><div><p class="eyebrow">PANORAMA FINANCIERO</p><h2>Capital del mes</h2></div><span id="monthLabel" class="subtle"></span></div>
+    
     <div class="gauge-wrap">
       <svg id="gauge" viewBox="0 0 320 190" role="img" aria-label="Indicador de capital disponible">
         <path id="gaugeTrack" d="M 35 160 A 125 125 0 0 1 285 160" fill="none" stroke="#293548" stroke-width="22" stroke-linecap="round"/>
@@ -27,8 +28,12 @@
         <line id="gaugeNeedle" x1="160" y1="160" x2="160" y2="48" stroke="#f7f9fc" stroke-width="4" stroke-linecap="round"/>
         <circle cx="160" cy="160" r="9" fill="#f7f9fc"/>
       </svg>
-      <div class="gauge-value"><strong id="availableValue">$0</strong><span>disponible</span></div>
+      <div class="gauge-value">
+        <strong id="availableValue">$0</strong>
+        <span>disponible</span>
+      </div>
     </div>
+    
     <div class="metric-grid">
       <div><span>Capital total</span><strong id="capitalTotal">$0</strong></div>
       <div><span>Gastos del mes</span><strong id="monthExpenses" class="negative">$0</strong></div>
