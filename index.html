@@ -43,8 +43,25 @@
     <div id="negativeNotice" class="notice hidden">Atención: tus gastos superan el capital disponible.</div>
   </section>
 
+  <!-- Contenedor visual para consultar únicamente las semanas anteriores. -->
+  <section class="card">
+    <!-- Encabezado que identifica el historial semanal sin mezclarlo con la semana actual. -->
+    <div class="section-heading"><div><p class="eyebrow">HISTORIAL SEMANAL</p><h2>Semanas anteriores</h2></div><span class="subtle">Solo semanas pasadas</span></div>
+    <!-- Las gráficas diarias de cada semana pasada se insertan aquí desde JavaScript. -->
+    <div id="pastWeeks"></div>
+  </section>
+
   <section class="card">
     <div class="section-heading"><div><p class="eyebrow">ESTA SEMANA</p><h2>Ingresos y egresos</h2></div><span class="subtle">Lunes a domingo</span></div>
+    <!-- Controles para navegar entre la semana actual y las semanas anteriores. -->
+    <div class="week-controls">
+      <!-- Botón que retrocede exactamente una semana y conserva el mismo día seleccionado. -->
+      <button id="previousWeekBtn" class="week-arrow" type="button" aria-label="Ver semana anterior">←</button>
+      <!-- Texto que muestra el rango de fechas de la semana visible. -->
+      <span id="weekPeriodLabel" class="subtle"></span>
+      <!-- Botón que avanza una semana sin permitir navegar hacia semanas futuras. -->
+      <button id="nextWeekBtn" class="week-arrow" type="button" aria-label="Ver semana siguiente">→</button>
+    </div>
     <div id="weekChart" class="week-chart" aria-label="Gráfico semanal"></div>
     <div class="day-summary">
       <div><span id="selectedDateLabel">Día seleccionado</span><strong id="dayBalance">$0</strong></div>
@@ -77,11 +94,6 @@
   </section>
 </main>
 
-<nav class="bottom-nav">
-  <button class="active" data-scroll="top">⌂<span>Inicio</span></button>
-  <button id="navMovement">＋<span>Movimiento</span></button>
-  <button id="navBackup">⇧<span>Respaldo</span></button>
-</nav>
 
 <dialog id="movementDialog" class="dialog">
   <form id="movementForm" method="dialog">

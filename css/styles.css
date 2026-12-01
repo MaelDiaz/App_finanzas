@@ -19,7 +19,8 @@ body{
   margin:0;
   background:var(--bg);
   color:var(--text);
-  padding:env(safe-area-inset-top) 0 calc(90px + env(safe-area-inset-bottom));
+  /* Reduce el espacio inferior porque ya no existe la barra de navegación fija. */
+  padding:env(safe-area-inset-top) 0 32px;
   font-size:14px
 }
 .topbar{
@@ -367,6 +368,120 @@ body{
   grid-template-columns:1.5fr 1fr;
   gap:9px
 }
+/* Convierte la barra de acciones existente en una cápsula flotante. */
+.quick-actions{
+  position:fixed;
+  z-index:6;
+  left:50%;
+  /* Acerca la barra flotante al borde inferior ahora que no hay navegación debajo. */
+  bottom:calc(18px + env(safe-area-inset-bottom));
+  transform:translateX(-50%);
+  width:min(210px,calc(100vw - 32px));
+  display:flex;
+  justify-content:flex-end;
+  gap:8px;
+  padding:7px;
+  background:rgba(16,24,39,.94);
+  border:1px solid var(--line);
+  border-radius:999px;
+  box-shadow:0 12px 30px #0007;
+  backdrop-filter:blur(16px)
+}
+/* Centra el botón principal sobre la cápsula sin mover el botón de pagos. */
+.quick-actions #addMovementBtn{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+}
+/* Mantiene el botón de pagos alineado al extremo derecho de la barra. */
+.quick-actions #addDebtBtn{
+  margin-left:auto
+}
+/* Reduce los botones a controles circulares de apariencia minimalista. */
+.quick-actions button{
+  /* Aumenta el tamaño de los controles para mejorar su lectura y toque en móvil. */
+  width:48px;
+  height:48px;
+  padding:0;
+  border-radius:50%;
+  font-size:0;
+  display:grid;
+  place-items:center
+}
+/* Dibuja el icono de agregar movimiento dentro del botón central. */
+.quick-actions #addMovementBtn::before{
+  content:"＋";
+  font-size:24px;
+  line-height:1
+}
+/* Dibuja el icono de pago dentro del botón derecho. */
+.quick-actions #addDebtBtn::before{
+  content:"↗";
+  font-size:22px;
+  line-height:1
+}
+/* Organiza los controles de navegación de semanas en una fila compacta. */
+/* Mantiene el botón de movimiento centrado dentro de la barra flotante. */
+.quick-actions #addMovementBtn{
+  background:var(--green);
+  color:#062116;
+  border:0
+}
+/* Mantiene el botón de pago alineado a la derecha y lo colorea en rojo. */
+.quick-actions #addDebtBtn{
+  background:var(--red);
+  color:#fff;
+  border:0
+}
+/* Coloca Inicio a la izquierda y le asigna el azul solicitado. */
+.quick-actions #floatingHomeBtn{
+  margin-right:auto;
+  background:#2563eb;
+  color:#fff;
+  border:0
+}
+/* Reemplaza el icono textual del botón de movimiento por un símbolo grande. */
+.quick-actions #addMovementBtn::before{
+  content:"\FF0B";
+  font-size:28px;
+  line-height:1
+}
+/* Reemplaza el icono textual del botón de pago por una flecha grande. */
+.quick-actions #addDebtBtn::before{
+  content:"\2197";
+  font-size:27px;
+  line-height:1
+}
+/* Dibuja una casa grande y centrada para la acción de volver al inicio. */
+.quick-actions #floatingHomeBtn::before{
+  content:"\2302";
+  font-size:28px;
+  line-height:1
+}
+.week-controls{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  margin:0 0 12px
+}
+/* Crea botones redondeados para avanzar o retroceder una semana. */
+.week-arrow{
+  border:1px solid var(--line);
+  background:var(--surface2);
+  color:var(--text);
+  border-radius:50%;
+  width:34px;
+  height:34px;
+  font-size:20px;
+  line-height:1;
+  cursor:pointer
+}
+/* Atenúa la flecha derecha cuando ya se está en la semana actual. */
+.week-arrow:disabled{
+  opacity:.35;
+  cursor:not-allowed
+}
 .primary-button, .secondary-button, .file-button{
   border:0;
   border-radius:13px;
@@ -423,6 +538,10 @@ body{
 }
 .bottom-nav .active{
   color:var(--green)
+}
+/* Oculta la barra inferior porque sus acciones ahora viven en la barra flotante. */
+.bottom-nav{
+  display:none
 }
 .dialog{
   width:min(94vw, 520px);
