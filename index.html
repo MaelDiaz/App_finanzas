@@ -23,7 +23,8 @@
     <div class="gauge-wrap">
       <svg id="gauge" viewBox="0 0 320 190" role="img" aria-label="Indicador de capital disponible">
         <path id="gaugeTrack" d="M 35 160 A 125 125 0 0 1 285 160" fill="none" stroke="#293548" stroke-width="22" stroke-linecap="round"/>
-        <path id="gaugeSpent" d="M 35 160 A 125 125 0 0 1 285 160" fill="none" stroke="#ef5965" stroke-width="22" stroke-linecap="butt" pathLength="100" stroke-dasharray="0 100"/>
+        <!-- El indicador rojo usa exactamente el mismo arco que el verde para que ambos segmentos sean contiguos. -->
+        <path id="gaugeSpent" d="M 35 160 A 125 125 0 0 1 285 160" fill="none" stroke="#ef5965" stroke-width="22" stroke-linecap="butt" pathLength="100" stroke-dasharray="0 100" stroke-dashoffset="0"/>
         <path id="gaugeAvailable" d="M 35 160 A 125 125 0 0 1 285 160" fill="none" stroke="#36c98b" stroke-width="22" stroke-linecap="butt" pathLength="100" stroke-dasharray="100 100"/>
         <line id="gaugeNeedle" x1="160" y1="160" x2="160" y2="48" stroke="#f7f9fc" stroke-width="4" stroke-linecap="round"/>
         <circle cx="160" cy="160" r="9" fill="#f7f9fc"/>

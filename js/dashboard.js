@@ -8,7 +8,8 @@ export function renderDashboard(data){
  document.querySelector("#availableValue").textContent=money(available);document.querySelector("#capitalTotal").textContent=money(capital);
  document.querySelector("#monthExpenses").textContent=money(expenses);document.querySelector("#availableSmall").textContent=money(available);
  document.querySelector("#negativeNotice").classList.toggle("hidden",available>=0);
- renderGauge({total:capital,available});
+ // Envía el capital y los gastos reales para que el gauge calcule su balance exacto.
+ renderGauge({total:capital,expenses});
  const day=renderWeek(document.querySelector("#weekChart"),transactions,selectedDate,setSelectedDate);
  document.querySelector("#selectedDateLabel").textContent=dateLocal(selectedDate).toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"short"});
  document.querySelector("#dayIncome").textContent=money(day.income);document.querySelector("#dayExpense").textContent=money(day.expense);document.querySelector("#dayBalance").textContent=money(day.income-day.expense);
